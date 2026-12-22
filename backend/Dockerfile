@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.14-bookworm as base
+FROM ghcr.io/astral-sh/uv:python3.15-trixie as base
 
 ENV PYTHONFAULTHANDLER=1 \
     PYTHONHASHSEED=random \
