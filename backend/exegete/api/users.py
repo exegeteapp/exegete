@@ -4,7 +4,12 @@ from typing import Optional
 from exegete.comms.mailgun import forgot_password_email, registration_email
 from exegete.settings import settings
 from fastapi import Depends, Request
-from fastapi_users import BaseUserManager, FastAPIUsers, UUIDIDMixin
+from fastapi_users import (
+    BaseUserManager,
+    FastAPIUsers,
+    InvalidPasswordException,
+    UUIDIDMixin,
+)
 from fastapi_users.authentication import (
     AuthenticationBackend,
     BearerTransport,
@@ -14,10 +19,20 @@ from fastapi_users.db import SQLAlchemyUserDatabase
 
 from .db import User, get_user_db
 
+# the frontend's registration and password reset forms have the same minimum
+MIN_PASSWORD_LENGTH = 8
+
 
 class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
     reset_password_token_secret = settings.token_secret
     verification_token_secret = settings.token_secret
+
+    async def validate_password(self, password: str, user) -> None:
+        # called whenever a password is set: registration, reset and account update
+        if len(password) < MIN_PASSWORD_LENGTH:
+            raise InvalidPasswordException(
+                reason=f"Password should be at least {MIN_PASSWORD_LENGTH} characters"
+            )
 
     async def on_after_register(self, user: User, request: Optional[Request] = None):
         # we send the verification email via the after_request_verify hook
