@@ -20,7 +20,7 @@ export const GospelParallelModal: React.FC<
     const { data: catalog } = useGetScriptureCatalogQuery();
     const [selected, setSelected] = React.useState<undefined | string>();
     const [matches, setMatches] = React.useState<ParallelSearchResult>([]);
-    const [options, setOptions] = React.useState<JSX.Element[]>([]);
+    const [options, setOptions] = React.useState<React.JSX.Element[]>([]);
 
     React.useEffect(() => {
         if (!catalog) {

@@ -296,7 +296,7 @@ export const ScriptureEditor: React.FC<
     const { data: catalog } = useGetScriptureCatalogQuery();
     const dispatch = useAppDispatch();
 
-    const [editorElem, setEditorElem] = React.useState<JSX.Element>(<></>);
+    const [editorElem, setEditorElem] = React.useState<React.JSX.Element>(<></>);
     const renderElement = React.useCallback((props: RenderElementProps) => <EditorElement {...props} />, []);
 
     React.useEffect(() => {

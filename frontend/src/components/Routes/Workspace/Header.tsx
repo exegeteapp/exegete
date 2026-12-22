@@ -30,7 +30,7 @@ export const WorkspaceHeader: RefsFC = ({ refs }) => {
 
     // there's no point having modals in the DOM all the time, and it complicates state management.
     // we pop them into existence when needed.
-    const modals: JSX.Element[] = [];
+    const modals: React.JSX.Element[] = [];
     if (showGospelParallelModal) {
         modals.push(
             <GospelParallelModal

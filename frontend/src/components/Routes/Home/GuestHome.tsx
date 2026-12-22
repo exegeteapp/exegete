@@ -1,5 +1,5 @@
 import { Row, Button, Col, Container } from "reactstrap";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Login from "../../Login";
 import NewWorkspaceButton from "../../NewWorkspaceButton";
 import { News } from "../../News";

@@ -10,7 +10,7 @@ import {
     DropdownMenu,
     DropdownItem,
 } from "reactstrap";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { faBookOpen, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Logout, selectUser } from "../user/User";

@@ -18,7 +18,7 @@ export const ToolsMenu: React.FC<
     const dispatch = useAppDispatch();
     const cells = state.workspace ? state.workspace.data.cells : [];
 
-    const items: JSX.Element[] = [];
+    const items: React.JSX.Element[] = [];
 
     for (const key in Registry) {
         const defn = Registry[key];

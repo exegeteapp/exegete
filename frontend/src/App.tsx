@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router";
 import Home from "./components/Routes/Home/Home";
 import Register from "./components/Routes/Register";
 import VerifyEmail from "./components/Routes/VerifyEmail";

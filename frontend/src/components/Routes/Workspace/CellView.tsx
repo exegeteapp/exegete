@@ -28,7 +28,12 @@ export const CellView: RefsFC = ({ refs }) => {
         };
 
         return (
-            <ScrollWrapper key={cell.uuid} ref={(el) => (refs.current[index] = el)}>
+            <ScrollWrapper
+                key={cell.uuid}
+                ref={(el) => {
+                    refs.current[index] = el;
+                }}
+            >
                 {inner()}
             </ScrollWrapper>
         );

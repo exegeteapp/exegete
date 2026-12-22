@@ -1,5 +1,5 @@
 import { Col, Container, Row } from "reactstrap";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";

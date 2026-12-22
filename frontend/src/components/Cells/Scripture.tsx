@@ -98,7 +98,7 @@ const ScriptureColumn: React.FC<
         set: (data) => setAnnotation(index, data),
     };
 
-    const inner: JSX.Element = editing ? (
+    const inner: React.JSX.Element = editing ? (
         <ScriptureEditor
             shortcode={data.shortcode}
             verseref={data.verseref}
@@ -187,9 +187,9 @@ export const Scripture: CellFC = ({ uuid }) => {
     };
 
     const cw = columnWidth[cell.data.columns.length] || 3;
-    const header: JSX.Element[] = [];
-    const inner: JSX.Element[] = [];
-    const footer: JSX.Element[] = [];
+    const header: React.JSX.Element[] = [];
+    const inner: React.JSX.Element[] = [];
+    const footer: React.JSX.Element[] = [];
 
     for (let i = 0; i < data.columns.length; i++) {
         if (editing) {

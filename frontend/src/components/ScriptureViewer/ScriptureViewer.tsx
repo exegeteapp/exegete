@@ -71,7 +71,7 @@ export const ScriptureViewer: React.FC<React.PropsWithChildren<ScriptureViewerDa
         return annoMap.get(annoKey(p));
     };
 
-    const elems: JSX.Element[] = [];
+    const elems: React.JSX.Element[] = [];
     if (catalog) {
         const module = catalog[shortcode];
         for (let i = 0; i < scriptures.length; i++) {
