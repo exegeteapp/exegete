@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from "reactstrap";
 import { useAppDispatch } from "../../../exegete/hooks";
 import { DeleteWorkspace } from "../../../workspace/Workspace";

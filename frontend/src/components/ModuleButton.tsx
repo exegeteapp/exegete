@@ -1,5 +1,5 @@
 import { Button } from "reactstrap";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 export const ModuleButton: React.FC<React.PropsWithChildren<{ shortcode: string }>> = ({ shortcode }) => {
     const navigate = useNavigate();

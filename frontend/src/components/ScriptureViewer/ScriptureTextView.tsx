@@ -53,7 +53,7 @@ export const ScriptureTextView: React.FC<
 
     const renderText = (words: ReadonlyArray<ScriptureWord>, startingPosition: WordPosition) => {
         return words.map((text, i) => {
-            const elems: JSX.Element[] = [];
+            const elems: React.JSX.Element[] = [];
 
             const position = {
                 ...startingPosition,
@@ -112,7 +112,7 @@ export const ScriptureTextView: React.FC<
         });
     };
 
-    const elems: JSX.Element[] = [];
+    const elems: React.JSX.Element[] = [];
     for (let i = 0; i < scriptures.length; ++i) {
         const d = scriptures[i];
 
@@ -129,11 +129,11 @@ export const ScriptureTextView: React.FC<
                 elems.push(<h2 key={elems.length}>{renderText(d.text, startingPosition)}</h2>);
             }
         } else if (d.type === "verse") {
-            const verse_elems: JSX.Element[] = [];
+            const verse_elems: React.JSX.Element[] = [];
 
             if (markup) {
                 if (state.book !== book || state.chapter !== d.chapter_start) {
-                    const br: JSX.Element[] = [];
+                    const br: React.JSX.Element[] = [];
                     if (state.book !== null) {
                         br.push(<p key={br.length + 1} />);
                     }

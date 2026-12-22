@@ -38,7 +38,7 @@ export const CellFooter: React.FC<React.PropsWithChildren<unknown>> = ({ childre
     return <CardFooter>{children}</CardFooter>;
 };
 
-export const CellHeader: React.FC<React.PropsWithChildren<{ uuid: string; buttons?: JSX.Element[] }>> = ({
+export const CellHeader: React.FC<React.PropsWithChildren<{ uuid: string; buttons?: React.JSX.Element[] }>> = ({
     uuid,
     children,
     buttons,
