@@ -3,7 +3,7 @@ from typing import Optional
 
 from exegete.comms.mailgun import forgot_password_email, registration_email
 from exegete.settings import settings
-from fastapi import Depends, Request
+from fastapi import Depends, HTTPException, Request
 from fastapi_users import (
     BaseUserManager,
     FastAPIUsers,
@@ -18,6 +18,8 @@ from fastapi_users.authentication import (
 from fastapi_users.db import SQLAlchemyUserDatabase
 
 from .db import User, get_user_db
+from .login_limit import clear_login_attempts, login_allowed
+from .session import PasswordBoundJWTStrategy
 
 # the frontend's registration and password reset forms have the same minimum
 MIN_PASSWORD_LENGTH = 8
@@ -33,6 +35,20 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
             raise InvalidPasswordException(
                 reason=f"Password should be at least {MIN_PASSWORD_LENGTH} characters"
             )
+
+    async def authenticate(self, credentials) -> Optional[User]:
+        if not await login_allowed(credentials.username):
+            raise HTTPException(429, "Too many login attempts, please try again later")
+        user = await super().authenticate(credentials)
+        if user is not None:
+            await clear_login_attempts(credentials.username)
+        return user
+
+    async def on_after_reset_password(
+        self, user: User, request: Optional[Request] = None
+    ):
+        # so that someone locked out by another person's attempts has a way back in
+        await clear_login_attempts(user.email)
 
     async def on_after_register(self, user: User, request: Optional[Request] = None):
         # we send the verification email via the after_request_verify hook
@@ -57,9 +73,9 @@ bearer_transport = BearerTransport(tokenUrl="auth/jwt/login")
 
 
 def get_jwt_strategy() -> JWTStrategy:
-    return JWTStrategy(
+    return PasswordBoundJWTStrategy(
         secret=settings.token_secret,
-        lifetime_seconds=60 * 60 * 24 * 365,  # a year
+        lifetime_seconds=60 * 60 * 24 * 30,  # 30 days
     )
 
 

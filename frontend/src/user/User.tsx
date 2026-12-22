@@ -100,9 +100,12 @@ const doLogin = async (username: string, password: string) => {
             user: await getUser(),
         };
     } catch (exc) {
+        const tooMany = axios.isAxiosError(exc) && exc.response?.status === 429;
         return {
             success: false,
-            error: "username or password incorrect",
+            error: tooMany
+                ? "too many login attempts: wait 15 minutes, or reset your password"
+                : "username or password incorrect",
             user: undefined,
         };
     }

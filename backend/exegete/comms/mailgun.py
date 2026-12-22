@@ -10,9 +10,9 @@ logger = logging.getLogger(__name__)
 
 async def okay_to_send(to, typ):
     key = sha1("{}:{}".format(to, typ).encode("utf8")).hexdigest()
-    async with redis.pipeline(transaction=True) as pipe:
-        nx, _ = await pipe.setnx(key, "1").expire(key, 5 * 60).execute()
-    return nx
+    # the expiry is only set along with the key: if further attempts extended it, someone
+    # could keep asking and stop any more emails from being sent
+    return bool(await redis.set(key, "1", nx=True, ex=5 * 60))
 
 
 async def mailgun_send(message):
