@@ -9,6 +9,11 @@ services:
       - POSTGRES_PASSWORD=localdev
     volumes:
       - db_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
   redis:
     image: redis:6
   backend:
@@ -28,7 +33,9 @@ services:
     env_file:
       - .env_local
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
 volumes:
   db_pgdata:
